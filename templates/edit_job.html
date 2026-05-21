@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Job</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="signup-page">
+
+    <div class="navbar">
+        <h2 onclick="location.href='/'">JOB CONNECT</h2>
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="auth-container">
+        <div class="form-box" style="max-width: 700px;">
+
+            <h2 style="color:#a910ff; text-align:center; margin-bottom:30px;">
+                Edit Job Posting
+            </h2>
+
+            {% if error %}
+                <div style="background:rgba(255,0,0,0.2); border:1px solid red; padding:10px; margin-bottom:15px;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="title" value="{{ job.title }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" name="company" value="{{ job.company }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Source</label>
+                    <input type="text" name="source" value="{{ job.source }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Link</label>
+                    <input type="url" name="link" value="{{ job.link }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Location</label>
+                    <input type="text" name="location" value="{{ job.location }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Employment Type</label>
+                    <select name="type" required>
+                        <option value="Full-time" {% if job.type=='Full-time' %}selected{% endif %}>Full-time</option>
+                        <option value="Part-time" {% if job.type=='Part-time' %}selected{% endif %}>Part-time</option>
+                        <option value="Contract" {% if job.type=='Contract' %}selected{% endif %}>Contract</option>
+                        <option value="Internship" {% if job.type=='Internship' %}selected{% endif %}>Internship</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%; margin-top:15px;">
+                    Update Job
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Connect - Contribute</title>
+
+    <!-- ✅ CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2 onclick="location.href='/'">JOB CONNECT</h2>
+
+        <ul>
+            <!-- 🔥 FIX: Show ONLY if user has posted -->
+            {% if has_posted %}
+                <li><a href="/dashboard" style="color: inherit;">Dashboard</a></li>
+            {% endif %}
+
+            <li><a href="/logout" style="color: inherit;">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="auth-container">
+        <div class="form-box" style="max-width: 700px;">
+
+            <h2 style="color:#a910ff; margin-bottom: 20px;">Contribute a Job</h2>
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+                <div style="background:rgba(255,0,0,0.2); border:1px solid red; padding:10px; margin-bottom:15px;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" name="company" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Source</label>
+                    <input type="text" name="source" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Link</label>
+                    <input type="url" name="link" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Location</label>
+                    <input type="text" name="location" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Employment Type</label>
+                    <select name="type" required>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%; margin-top:15px;">
+                    Post Job
+                </button>
+
+            </form>
+
+            <!-- 🔥 Optional UX message -->
+            {% if not has_posted %}
+                <p style="text-align:center; margin-top:15px; color:#888;">
+                    * Post at least one job to unlock the dashboard.
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
